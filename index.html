@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>晴雨 · 个人主页</title>
+<meta name="description" content="晴雨的个人主页：晴雨工具箱、晴雨邮箱等开源作品。">
+<style>
+  :root{
+    --blue:#3f7dfb;
+    --blue-deep:#0b1b3a;
+    --text:#0f1f38;
+    --sub:#5b6b85;
+    --glass:rgba(255,255,255,.42);
+    --stroke:rgba(255,255,255,.62);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;min-height:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--text);
+    background:#0b1b3a;
+    display:flex;justify-content:center;
+    padding:56px 18px 40px;
+    position:relative;overflow-x:hidden;
+  }
+  /* 背景：深蓝渐变 + 光斑 */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 600px at 15% 0%, #2f6bd8 0%, transparent 60%),
+      radial-gradient(700px 500px at 90% 15%, #4b8dff 0%, transparent 58%),
+      radial-gradient(800px 700px at 50% 100%, #1b3f8f 0%, transparent 65%),
+      linear-gradient(180deg,#081428 0%,#0d2350 55%,#0a1a38 100%);
+  }
+  /* 壁纸层（可选，换成自己的图：assets/bg.jpg） */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;
+    background:url("assets/avatar.jpg") center/cover no-repeat;
+    filter:blur(60px) saturate(120%);
+    opacity:.22;
+  }
+
+  .wrap{width:100%;max-width:520px;}
+
+  /* 头部卡片 */
+  .profile{
+    position:relative;overflow:hidden;
+    padding:30px 24px 26px;
+    border-radius:28px;
+    background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14));
+    border:1px solid var(--stroke);
+    backdrop-filter:blur(24px) saturate(180%);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:0 20px 60px rgba(4,16,40,.35),inset 0 1px 0 rgba(255,255,255,.7);
+    text-align:center;
+    animation:float .9s ease both;
+  }
+  .profile::after{
+    content:"";position:absolute;top:-70%;left:-40%;width:55%;height:240%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:rotate(18deg);animation:sheen 8s ease-in-out infinite;pointer-events:none;
+  }
+  .avatar{
+    width:104px;height:104px;border-radius:50%;object-fit:cover;
+    border:2px solid rgba(255,255,255,.85);
+    box-shadow:0 10px 30px rgba(10,40,90,.45),0 0 0 6px rgba(255,255,255,.12);
+  }
+  h1{margin:16px 0 6px;font-size:26px;letter-spacing:.5px;color:#fff;text-shadow:0 2px 12px rgba(0,20,60,.5);}
+  .tag{margin:0;color:#cfe1ff;font-size:13.5px;letter-spacing:.3px;}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+  .badge{
+    font-size:11.5px;padding:5px 11px;border-radius:999px;color:#eaf2ff;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+
+  /* 列表 */
+  .list{margin-top:18px;display:flex;flex-direction:column;gap:12px;}
+  .item{
+    display:flex;align-items:center;gap:14px;
+    padding:15px 18px;border-radius:22px;text-decoration:none;color:var(--text);
+    background:linear-gradient(135deg,rgba(255,255,255,.40),rgba(255,255,255,.18));
+    border:1px solid var(--stroke);
+    backdrop-filter:blur(22px) saturate(180%);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);
+    box-shadow:0 10px 34px rgba(6,20,48,.22),inset 0 1px 0 rgba(255,255,255,.75);
+    transition:transform .18s ease,box-shadow .18s ease,background .25s ease;
+    animation:float .9s ease both;
+  }
+  .item:nth-child(1){animation-delay:.05s}
+  .item:nth-child(2){animation-delay:.1s}
+  .item:nth-child(3){animation-delay:.15s}
+  .item:nth-child(4){animation-delay:.2s}
+  .item:nth-child(5){animation-delay:.25s}
+  .item:active{transform:scale(.975);box-shadow:0 6px 22px rgba(6,20,48,.25),inset 0 1px 0 rgba(255,255,255,.7);}
+  .ico{
+    width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#5b93ff,#2b5ed8);
+    box-shadow:0 6px 16px rgba(30,80,180,.4),inset 0 1px 0 rgba(255,255,255,.55);
+    font-size:18px;color:#fff;
+  }
+  .txt{flex:1;min-width:0;}
+  .txt b{display:block;font-size:15.5px;font-weight:600;letter-spacing:.2px;}
+  .txt span{display:block;margin-top:3px;font-size:12.5px;color:var(--sub);}
+  .arrow{color:#6d86ab;font-size:16px;}
+
+  footer{margin-top:26px;text-align:center;color:#9fb6da;font-size:11.5px;line-height:1.7;}
+
+  @keyframes sheen{0%{left:-45%;opacity:0}12%{opacity:.85}55%{opacity:.2}100%{left:115%;opacity:0}}
+  @keyframes float{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="profile">
+      <img class="avatar" src="assets/avatar.jpg" alt="晴雨">
+      <h1>晴雨</h1>
+      <p class="tag">安卓玩机 / 开源工具作者</p>
+      <div class="badges">
+        <span class="badge">晴雨工具箱</span>
+        <span class="badge">晴雨邮箱</span>
+        <span class="badge">GPL-3.0 / MIT</span>
+      </div>
+    </section>
+
+    <nav class="list">
+      <a class="item" href="https://github.com/tuvhh1990-arch/qingyu-toolbox-desktop/releases/latest">
+        <span class="ico">🧰</span>
+        <span class="txt"><b>晴雨工具箱</b><span>Windows 安卓刷机工具箱 · 下载</span></span>
+        <span class="arrow">›</span>
+      </a>
+      <a class="item" href="https://aka.doubaocdn.com/s/fQCeID9FUH">
+        <span class="ico">✉️</span>
+        <span class="txt"><b>晴雨邮箱</b><span>安卓 APK · 液态玻璃界面</span></span>
+        <span class="arrow">›</span>
+      </a>
+      <a class="item" href="https://github.com/tuvhh1990-arch">
+        <span class="ico">🐙</span>
+        <span class="txt"><b>GitHub</b><span>全部开源项目与源码</span></span>
+        <span class="arrow">›</span>
+      </a>
+      <a class="item" href="https://github.com/tuvhh1990-arch/qingyu-toolbox">
+        <span class="ico">📱</span>
+        <span class="txt"><b>安卓原生版</b><span>Kotlin + Compose 的晴雨工具箱</span></span>
+        <span class="arrow">›</span>
+      </a>
+    </nav>
+
+    <footer>
+      刷机有风险，操作前请备份并确认机型镜像<br>
+      © 2026 晴雨 · Powered by GitHub Pages
+    </footer>
+  </main>
+</body>
+</html>

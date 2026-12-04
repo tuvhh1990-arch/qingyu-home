@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b3a">
 <title>晴雨 · 个人主页</title>
-<meta name="description" content="晴雨的个人主页：晴雨工具箱、晴雨邮箱等开源作品。">
+<meta name="description" content="晴雨的个人主页：晴雨工具箱、晴雨邮箱等开源作品，安卓玩机与刷机工具。">
 <style>
   :root{
-    --blue:#3f7dfb;--text:#0d1c33;--sub:#41526b;
-    --stroke:rgba(255,255,255,.7);
+    --blue:#3f7dfb;--blue-d:#2453c8;--text:#0d1c33;--sub:#41526b;
+    --stroke:rgba(255,255,255,.72);
+    --glass:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,255,255,.70));
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html{width:100%;overflow-x:hidden;}
+  html{width:100%;overflow-x:hidden;scroll-behavior:smooth;}
   body{
     margin:0;width:100%;min-height:100vh;overflow-x:hidden;
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
@@ -19,110 +21,205 @@
     background:#0b1b3a;
     background-image:
       radial-gradient(900px 600px at 15% 0%, #2f6bd8 0%, transparent 60%),
-      radial-gradient(700px 500px at 92% 12%, #4b8dff 0%, transparent 58%),
-      radial-gradient(800px 700px at 50% 100%, #1b3f8f 0%, transparent 65%),
+      radial-gradient(700px 500px at 92% 10%, #4b8dff 0%, transparent 58%),
+      radial-gradient(900px 700px at 50% 55%, #1d47a3 0%, transparent 62%),
+      radial-gradient(800px 700px at 50% 100%, #12306d 0%, transparent 65%),
       linear-gradient(180deg,#081428 0%,#0d2350 55%,#0a1a38 100%);
     background-attachment:fixed;
   }
-  .wrap{
-    width:100%;max-width:480px;margin:0 auto;
-    padding:56px 16px 44px;
+  .wrap{width:100%;max-width:480px;margin:0 auto;padding:52px 16px 40px;}
+
+  /* ---------- 顶部小条 ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    margin:0 4px 14px;color:#b9cdea;font-size:11.5px;letter-spacing:.6px;
   }
-  .profile{
-    position:relative;overflow:hidden;
-    padding:30px 22px 26px;border-radius:28px;
-    background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.72));
-    border:1px solid var(--stroke);
-    backdrop-filter:blur(24px) saturate(160%);
-    -webkit-backdrop-filter:blur(24px) saturate(160%);
-    box-shadow:0 18px 50px rgba(4,16,40,.35),inset 0 1px 0 #fff;
-    text-align:center;
-    animation:float .8s ease both;
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:6px;
+    box-shadow:0 0 0 3px rgba(74,222,128,.18);}
+
+  /* ---------- 通用玻璃 ---------- */
+  .glass{
+    position:relative;overflow:hidden;border-radius:26px;
+    background:var(--glass);border:1px solid var(--stroke);
+    backdrop-filter:blur(24px) saturate(165%);
+    -webkit-backdrop-filter:blur(24px) saturate(165%);
+    box-shadow:0 18px 46px rgba(4,16,40,.32),inset 0 1px 0 #fff;
+    animation:float .7s ease both;
   }
-  .profile::after{
-    content:"";position:absolute;top:-70%;left:-45%;width:55%;height:240%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
-    transform:rotate(18deg);animation:sheen 8s ease-in-out infinite;pointer-events:none;
+  .glass::after{
+    content:"";position:absolute;top:-80%;left:-45%;width:52%;height:250%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.78),transparent);
+    transform:rotate(18deg);animation:sheen 9s ease-in-out infinite;pointer-events:none;
   }
+
+  /* ---------- Hero ---------- */
+  .profile{padding:28px 22px 22px;text-align:center;}
   .avatar{
-    display:block;margin:0 auto;
-    width:100px;height:100px;border-radius:50%;object-fit:cover;
+    display:block;margin:0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;
     border:2px solid #fff;box-shadow:0 10px 26px rgba(10,40,90,.35),0 0 0 6px rgba(63,125,251,.14);
   }
-  h1{margin:16px 0 6px;font-size:25px;letter-spacing:.5px;color:#0b1b3a;}
-  .tag{margin:0;color:#4a5c78;font-size:13.5px;}
-  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+  h1{margin:15px 0 5px;font-size:24px;letter-spacing:1px;color:#0b1b3a;}
+  .tag{margin:0;color:#54688a;font-size:13px;}
+  .badges{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:13px;}
   .badge{
-    font-size:11.5px;padding:5px 11px;border-radius:999px;color:#24509b;
-    background:rgba(63,125,251,.12);border:1px solid rgba(63,125,251,.28);
+    font-size:11px;padding:5px 11px;border-radius:999px;color:#24509b;
+    background:rgba(63,125,251,.12);border:1px solid rgba(63,125,251,.26);
   }
-  .list{margin-top:16px;display:block;}
-  .item{
-    display:flex;align-items:center;gap:13px;width:100%;
-    margin-bottom:11px;padding:14px 16px;border-radius:20px;text-decoration:none;color:var(--text);
-    background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(255,255,255,.70));
-    border:1px solid var(--stroke);
-    backdrop-filter:blur(20px) saturate(160%);
-    -webkit-backdrop-filter:blur(20px) saturate(160%);
-    box-shadow:0 10px 30px rgba(6,20,48,.22),inset 0 1px 0 #fff;
-    transition:transform .18s ease,box-shadow .18s ease;
-    animation:float .8s ease both;
+  .stats{
+    display:flex;margin-top:18px;padding-top:16px;border-top:1px solid rgba(63,125,251,.16);
   }
-  .item:active{transform:scale(.975);}
+  .stat{flex:1;text-align:center;}
+  .stat b{display:block;font-size:17px;color:#123a86;letter-spacing:.3px;}
+  .stat span{display:block;margin-top:3px;font-size:11px;color:#6b7f9d;}
+  .stat+.stat{border-left:1px solid rgba(63,125,251,.14);}
+
+  /* ---------- 主按钮 ---------- */
+  .cta{display:flex;gap:10px;margin-top:14px;}
+  .btn{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+    height:48px;border-radius:16px;text-decoration:none;font-size:14.5px;font-weight:600;
+    color:#fff;background:linear-gradient(150deg,#5b93ff,#2b5ed8);
+    box-shadow:0 12px 26px rgba(30,80,180,.40),inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .16s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn.ghost{
+    color:#1f4a99;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.68));
+    border:1px solid rgba(63,125,251,.30);
+    box-shadow:0 10px 24px rgba(6,20,48,.22),inset 0 1px 0 #fff;
+  }
+
+  /* ---------- 区块标题 ---------- */
+  .sec{margin:26px 4px 11px;display:flex;align-items:baseline;justify-content:space-between;}
+  .sec h2{margin:0;font-size:14px;font-weight:600;color:#dbe8fb;letter-spacing:1.2px;}
+  .sec span{font-size:10.5px;color:#8fa8cd;letter-spacing:.5px;}
+
+  /* ---------- 作品卡 ---------- */
+  .work{display:block;text-decoration:none;color:var(--text);padding:16px 16px 15px;margin-bottom:11px;border-radius:22px;}
+  .work:active{transform:scale(.985);}
+  .wh{display:flex;align-items:center;gap:12px;}
   .ico{
-    width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(150deg,#5b93ff,#2b5ed8);color:#fff;font-size:18px;
+    width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,#5b93ff,#2b5ed8);font-size:19px;
     box-shadow:0 6px 16px rgba(30,80,180,.35),inset 0 1px 0 rgba(255,255,255,.5);
   }
-  .txt{flex:1 1 auto;min-width:0;}
-  .txt b{display:block;font-size:15.5px;font-weight:600;color:#0b1b3a;}
-  .txt span{display:block;margin-top:3px;font-size:12.5px;color:var(--sub);}
-  .arrow{color:#8ea3c0;font-size:18px;flex:0 0 auto;}
-  footer{margin-top:22px;text-align:center;color:#a8bcd9;font-size:11.5px;line-height:1.8;}
-  @keyframes sheen{0%{left:-45%;opacity:0}12%{opacity:.9}55%{opacity:.25}100%{left:115%;opacity:0}}
-  @keyframes float{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .wh .name{flex:1;min-width:0;}
+  .wh b{display:block;font-size:15.5px;color:#0b1b3a;}
+  .wh em{display:block;margin-top:3px;font-style:normal;font-size:12px;color:var(--sub);}
+  .ver{
+    flex:0 0 auto;font-size:10.5px;color:#24509b;padding:4px 9px;border-radius:8px;
+    background:rgba(63,125,251,.12);border:1px solid rgba(63,125,251,.26);
+  }
+  .desc{
+    margin:11px 0 0;font-size:12.5px;line-height:1.72;color:#43566f;
+    padding-top:11px;border-top:1px dashed rgba(63,125,251,.22);
+  }
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+  .chip{
+    font-size:10.5px;color:#3f5a80;padding:4px 9px;border-radius:8px;
+    background:rgba(63,125,251,.09);border:1px solid rgba(63,125,251,.18);
+  }
+
+  /* ---------- 链接网格 ---------- */
+  .grid{display:flex;gap:10px;}
+  .tile{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 8px;
+    text-decoration:none;color:#173a72;border-radius:18px;font-size:11.5px;
+    background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(255,255,255,.66));
+    border:1px solid var(--stroke);
+    box-shadow:0 10px 24px rgba(6,20,48,.22),inset 0 1px 0 #fff;
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  }
+  .tile i{font-style:normal;font-size:20px;}
+
+  /* ---------- 关于 ---------- */
+  .about{padding:18px;border-radius:22px;}
+  .about p{margin:0;font-size:12.5px;line-height:1.9;color:#43566f;}
+  .about b{color:#123a86;}
+  .note{
+    margin-top:10px;padding:11px 13px;border-radius:14px;font-size:11.5px;line-height:1.75;
+    color:#7a4a10;background:rgba(255,196,90,.18);border:1px solid rgba(230,160,40,.32);
+  }
+
+  footer{margin-top:24px;text-align:center;color:#9db3d2;font-size:11px;line-height:1.9;}
+
+  @keyframes sheen{0%{left:-45%;opacity:0}12%{opacity:.85}55%{opacity:.22}100%{left:115%;opacity:0}}
+  @keyframes float{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .profile{animation-delay:.02s}.work:nth-of-type(2){animation-delay:.06s}
+  .work:nth-of-type(3){animation-delay:.12s}.work:nth-of-type(4){animation-delay:.18s}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
   <main class="wrap">
-    <section class="profile">
+    <div class="topbar">
+      <span><i class="dot"></i>QINGYU STUDIO</span>
+      <span>2026</span>
+    </div>
+
+    <!-- Hero -->
+    <section class="profile glass">
       <img class="avatar" src="assets/avatar.jpg" alt="晴雨">
       <h1>晴雨</h1>
-      <p class="tag">安卓玩机 / 开源工具作者</p>
+      <p class="tag">安卓玩机 · 开源工具作者</p>
       <div class="badges">
-        <span class="badge">晴雨工具箱</span>
-        <span class="badge">晴雨邮箱</span>
-        <span class="badge">GPL-3.0 / MIT</span>
+        <span class="badge">C# / Avalonia</span>
+        <span class="badge">Kotlin / Compose</span>
+        <span class="badge">GPL-3.0</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>全可用</b><span>功能实测</span></div>
+        <div class="stat"><b>3.7.2</b><span>当前版本</span></div>
+        <div class="stat"><b>免安装</b><span>解压即用</span></div>
       </div>
     </section>
 
-    <nav class="list">
-      <a class="item" href="https://github.com/tuvhh1990-arch/qingyu-toolbox-desktop/releases/latest">
+    <div class="cta">
+      <a class="btn" href="https://github.com/tuvhh1990-arch/qingyu-toolbox-desktop/releases/latest">下载工具箱</a>
+      <a class="btn ghost" href="https://github.com/tuvhh1990-arch/qingyu-toolbox">查看源码</a>
+    </div>
+
+    <!-- 作品 -->
+    <div class="sec"><h2>作 品</h2><span>WORKS</span></div>
+
+    <a class="work glass" href="https://github.com/tuvhh1990-arch/qingyu-toolbox-desktop/releases/latest">
+      <div class="wh">
         <span class="ico">🧰</span>
-        <span class="txt"><b>晴雨工具箱</b><span>Windows 安卓刷机工具箱 · 下载</span></span>
-        <span class="arrow">›</span>
-      </a>
-      <a class="item" href="https://aka.doubaocdn.com/s/fQCeID9FUH">
-        <span class="ico">✉️</span>
-        <span class="txt"><b>晴雨邮箱</b><span>安卓 APK · 液态玻璃界面</span></span>
-        <span class="arrow">›</span>
-      </a>
-      <a class="item" href="https://github.com/tuvhh1990-arch">
-        <span class="ico">🐙</span>
-        <span class="txt"><b>GitHub</b><span>全部开源项目与源码</span></span>
-        <span class="arrow">›</span>
-      </a>
-      <a class="item" href="https://github.com/tuvhh1990-arch/qingyu-toolbox">
+        <span class="name"><b>晴雨工具箱</b><em>Windows 10/11 · 安卓刷机工具箱</em></span>
+        <span class="ver">v3.7.2</span>
+      </div>
+      <p class="desc">设备信息、应用管理、文件传输、投屏、线刷与分区操作一站式完成，蓝色液态玻璃界面，开机即用。</p>
+      <div class="chips"><span class="chip">免装环境</span><span class="chip">内置 ADB</span><span class="chip">86 MB</span></div>
+    </a>
+
+    <a class="work glass" href="https://github.com/tuvhh1990-arch/qingyu-toolbox">
+      <div class="wh">
         <span class="ico">📱</span>
-        <span class="txt"><b>安卓原生版</b><span>Kotlin + Compose 的晴雨工具箱</span></span>
-        <span class="arrow">›</span>
-      </a>
-    </nav>
+        <span class="name"><b>安卓原生版</b><em>Kotlin + Compose</em></span>
+        <span class="ver">开发中</span>
+      </div>
+      <p class="desc">把桌面端能力搬进手机，无需数据线即可查看设备、管理应用，原生 Material You 风格。</p>
+      <div class="chips"><span class="chip">原生渲染</span><span class="chip">无需 PC</span></div>
+    </a>
+
+    <!-- 链接 -->
+    <div class="sec"><h2>找 我</h2><span>LINKS</span></div>
+    <div class="grid">
+      <a class="tile" href="https://github.com/tuvhh1990-arch"><i>🐙</i>GitHub</a>
+      <a class="tile" href="https://github.com/tuvhh1990-arch/qingyu-toolbox-desktop/releases"><i>🚀</i>版本发布</a>
+      <a class="tile" href="https://github.com/Uotan-Dev/UotanToolboxNT"><i>🌱</i>上游项目</a>
+    </div>
+
+    <!-- 关于 -->
+    <div class="sec"><h2>关 于</h2><span>ABOUT</span></div>
+    <div class="about glass">
+      <p><b>晴雨工具箱</b>基于开源项目 UotanToolboxNT 修改，遵循 <b>GPL-3.0</b> 协议，桌面端全部功能实测可用：设备信息、应用管理、文件传输、投屏、线刷与分区操作。</p>
+      <div class="note">刷机有风险，操作前请确认机型镜像并完整备份，一切后果自负。</div>
+    </div>
 
     <footer>
-      刷机有风险，操作前请备份并确认机型镜像<br>
-      © 2026 晴雨 · Powered by GitHub Pages
+      © 2026 晴雨 · QINGYU STUDIO<br>
+      Powered by GitHub Pages
     </footer>
   </main>
 </body>

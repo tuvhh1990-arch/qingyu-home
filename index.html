@@ -10,12 +10,12 @@
     --blue:#3f7dfb;
     --blue-deep:#0b1b3a;
     --text:#0f1f38;
-    --sub:#5b6b85;
+    --sub:#3d4d66;
     --glass:rgba(255,255,255,.42);
     --stroke:rgba(255,255,255,.62);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;min-height:100%;}
+  html,body{margin:0;min-height:100%;width:100%;overflow-x:hidden;}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
     color:var(--text);
@@ -37,11 +37,11 @@
   body::after{
     content:"";position:fixed;inset:0;z-index:-1;
     background:url("assets/avatar.jpg") center/cover no-repeat;
-    filter:blur(60px) saturate(120%);
-    opacity:.22;
+    filter:blur(70px) saturate(115%);
+    opacity:.14;
   }
 
-  .wrap{width:100%;max-width:520px;}
+  .wrap{width:100%;max-width:520px;margin:0 auto;}
 
   /* 头部卡片 */
   .profile{
@@ -80,7 +80,7 @@
   .item{
     display:flex;align-items:center;gap:14px;
     padding:15px 18px;border-radius:22px;text-decoration:none;color:var(--text);
-    background:linear-gradient(135deg,rgba(255,255,255,.40),rgba(255,255,255,.18));
+    background:linear-gradient(135deg,rgba(255,255,255,.58),rgba(255,255,255,.30));
     border:1px solid var(--stroke);
     backdrop-filter:blur(22px) saturate(180%);
     -webkit-backdrop-filter:blur(22px) saturate(180%);
@@ -102,7 +102,7 @@
   }
   .txt{flex:1;min-width:0;}
   .txt b{display:block;font-size:15.5px;font-weight:600;letter-spacing:.2px;}
-  .txt span{display:block;margin-top:3px;font-size:12.5px;color:var(--sub);}
+  .txt span{display:block;margin-top:3px;font-size:12.5px;color:var(--sub);opacity:.85;}
   .arrow{color:#6d86ab;font-size:16px;}
 
   footer{margin-top:26px;text-align:center;color:#9fb6da;font-size:11.5px;line-height:1.7;}
